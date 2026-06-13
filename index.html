@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generation Guide — Complete Workflow 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream:      #fdf6ee;
+            --cream-dark: #f5ead8;
+            --cream-mid:  #ede0cc;
+            --orange:     #e8640a;
+            --orange-lt:  #f28c3a;
+            --orange-pale:#fef0e3;
+            --amber:      #c8560a;
+            --brown:      #5c3d1e;
+            --text:       #2d1f0f;
+            --text2:      #6b4f35;
+            --text3:      #a07850;
+            --border:     #dfc9aa;
+            --border-lt:  #eeddc0;
+            --green:      #2d7d46;
+            --green-bg:   #edf7f1;
+            --red:        #c0392b;
+            --red-bg:     #fdf0ee;
+            --blue:       #1a5fa8;
+            --blue-bg:    #eef4fc;
+            --shadow-sm:  0 2px 8px rgba(92,61,30,0.08);
+            --shadow-md:  0 6px 24px rgba(92,61,30,0.12);
+            --shadow-lg:  0 12px 40px rgba(92,61,30,0.16);
+            --radius:     16px;
+            --radius-sm:  10px;
+            --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ── */
+        .nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(253,246,238,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 24px; gap: 16px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--orange); white-space: nowrap;
+            text-decoration: none;
+        }
+        .nav-logo svg { flex-shrink: 0; }
+        .nav-links {
+            display: flex; gap: 4px; list-style: none;
+            flex-wrap: wrap; justify-content: flex-end;
+        }
+        .nav-links a {
+            color: var(--text2); text-decoration: none;
+            padding: 6px 13px; border-radius: 20px;
+            font-size: 0.82rem; font-weight: 500;
+            transition: var(--transition); white-space: nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--orange-pale);
+            color: var(--orange);
+        }
+
+        /* ── CONTAINER ── */
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 56px 20px 44px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--orange-pale);
+            color: var(--amber);
+            border: 1px solid rgba(232,100,10,0.22);
+            padding: 7px 18px; border-radius: 30px;
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.4px; margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800; line-height: 1.2;
+            color: var(--brown);
+            margin-bottom: 14px; letter-spacing: -0.5px;
+        }
+        .hero h1 span { color: var(--orange); }
+        .hero p {
+            color: var(--text2); font-size: 1rem;
+            max-width: 560px; margin: 0 auto 28px;
+            font-weight: 400;
+        }
+        .hero-tools {
+            display: flex; flex-wrap: wrap; gap: 10px;
+            justify-content: center;
+        }
+        .tool-chip {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #fff; border: 1px solid var(--border);
+            color: var(--text2); padding: 6px 14px;
+            border-radius: 24px; font-size: 0.8rem; font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+        .tool-chip .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── STEPS ── */
+        .step {
+            background: #fff;
+            border: 1px solid var(--border-lt);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--transition), border-color var(--transition);
+            overflow: hidden;
+        }
+        .step:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+        }
+        .step.open { border-color: var(--border); box-shadow: var(--shadow-md); }
+
+        .step-header {
+            display: flex; align-items: center; gap: 14px;
+            padding: 18px 22px; cursor: pointer;
+            user-select: none;
+            background: #fff;
+            border-bottom: 1px solid transparent;
+            transition: background var(--transition), border-color var(--transition);
+            position: relative;
+        }
+        .step.open .step-header {
+            background: var(--orange-pale);
+            border-bottom-color: var(--border-lt);
+        }
+        .step-header:hover { background: var(--cream); }
+        .step.open .step-header:hover { background: var(--orange-pale); }
+
+        .step-num {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; font-weight: 800;
+            flex-shrink: 0; color: #fff;
+        }
+        .step-info { flex: 1; min-width: 0; }
+        .step-title {
+            font-size: 1.02rem; font-weight: 700;
+            color: var(--text); letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+        .step-sub {
+            font-size: 0.78rem; color: var(--text3);
+            font-weight: 400; margin-top: 2px;
+        }
+        .step-chevron {
+            flex-shrink: 0; color: var(--text3);
+            transition: transform var(--transition);
+        }
+        .step.open .step-chevron { transform: rotate(180deg); color: var(--orange); }
+
+        .step-body {
+            display: none; padding: 24px 24px 28px;
+            animation: slidein 0.3s ease;
+        }
+        .step.open .step-body { display: block; }
+        @keyframes slidein {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── BODY CONTENT ── */
+        .step-body h3 {
+            font-size: 0.95rem; font-weight: 700;
+            color: var(--brown); margin: 20px 0 8px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .step-body h3:first-child { margin-top: 0; }
+        .step-body h3 svg { flex-shrink: 0; color: var(--orange); }
+
+        .step-body p {
+            color: var(--text2); font-size: 0.93rem;
+            margin-bottom: 10px; line-height: 1.75;
+        }
+
+        .step-body ul { list-style: none; padding: 0; margin: 8px 0 16px; }
+        .step-body ul li {
+            padding: 6px 0 6px 22px; position: relative;
+            color: var(--text2); font-size: 0.9rem;
+        }
+        .step-body ul li::before {
+            content: ''; position: absolute; left: 4px; top: 14px;
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--orange); opacity: 0.7;
+        }
+
+        .step-body ol { padding-left: 20px; margin: 8px 0 16px; }
+        .step-body ol li {
+            padding: 5px 0; color: var(--text2); font-size: 0.9rem;
+        }
+        .step-body ol li::marker { color: var(--orange); font-weight: 700; }
+
+        /* ── CODE BLOCKS ── */
+        .code-wrap {
+            background: #fdfaf5; border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin: 14px 0; overflow: hidden;
+            position: relative;
+        }
+        .code-toolbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 8px 14px;
+            background: var(--cream-dark);
+            border-bottom: 1px solid var(--border);
+        }
+        .code-lang {
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--text3); letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .copy-btn {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 0.72rem; font-weight: 600;
+            background: #fff; color: var(--text2);
+            border: 1px solid var(--border);
+            padding: 4px 12px; border-radius: 8px;
+            cursor: pointer; transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .copy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+        .code-block {
+            padding: 16px 18px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            font-size: 0.8rem; line-height: 1.65;
+            color: var(--brown); white-space: pre-wrap;
+            word-break: break-word; overflow-x: auto;
+            max-height: 440px; overflow-y: auto;
+        }
+
+        /* ── HIGHLIGHT BOXES ── */
+        .hbox {
+            border-radius: var(--radius-sm);
+            padding: 14px 16px; margin: 14px 0;
+            font-size: 0.88rem; line-height: 1.65;
+            display: flex; gap: 12px; align-items: flex-start;
+        }
+        .hbox svg { flex-shrink: 0; margin-top: 2px; }
+        .hbox-content { flex: 1; }
+        .hbox.info    { background: var(--blue-bg);  color: #1a4a8a; border: 1px solid #c0d8f5; }
+        .hbox.success { background: var(--green-bg); color: #1d5e35; border: 1px solid #b5e0c5; }
+        .hbox.warning { background: var(--red-bg);   color: #9a2b1e; border: 1px solid #f0c0b8; }
+        .hbox.tip     { background: var(--orange-pale); color: var(--amber); border: 1px solid rgba(232,100,10,0.2); }
+
+        /* ── LINKS ── */
+        a { color: var(--blue); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--orange); text-decoration: underline; }
+
+        /* ── INLINE CODE ── */
+        code {
+            background: var(--cream-dark); padding: 2px 7px;
+            border-radius: 5px; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82em; color: var(--amber);
+            border: 1px solid var(--border-lt);
+        }
+
+        /* ── SUMMARY TABLE ── */
+        .workflow-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .workflow-table thead tr { background: var(--cream-dark); }
+        .workflow-table th {
+            padding: 10px 14px; text-align: left;
+            color: var(--text2); font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .workflow-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-lt); color: var(--text2); }
+        .workflow-table tr:last-child td { border-bottom: none; }
+        .workflow-table tbody tr:hover { background: var(--cream); }
+        .step-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800; font-size: 0.85rem; color: #fff;
+        }
+
+        /* ── STEP NUMBER COLORS ── */
+        .s1 { background: linear-gradient(135deg,#4285f4,#34a853); }
+        .s2 { background: linear-gradient(135deg,#10a37f,#1a7f64); }
+        .s3 { background: linear-gradient(135deg,#7c5ce7,#9d88ff); }
+        .s4 { background: linear-gradient(135deg,#e8640a,#f28c3a); }
+        .s5 { background: linear-gradient(135deg,#e84040,#f28c3a); }
+        .s6 { background: linear-gradient(135deg,#0ea5e9,#34a853); }
+        .ss { background: linear-gradient(135deg,#c8560a,#f0b050); }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center; padding: 40px 20px 20px;
+            border-top: 1px solid var(--border-lt);
+            color: var(--text3); font-size: 0.82rem;
+        }
+        footer strong { color: var(--text2); }
+        .footer-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+        .footer-chip {
+            background: #fff; border: 1px solid var(--border-lt);
+            padding: 4px 12px; border-radius: 14px; font-size: 0.75rem; color: var(--text3);
+        }
+
+        /* ── PROGRESS BAR ── */
+        .progress-bar {
+            display: flex; gap: 6px; margin-bottom: 28px;
+            overflow-x: auto; padding-bottom: 4px;
+        }
+        .prog-item {
+            display: flex; align-items: center; gap: 6px;
+            white-space: nowrap; font-size: 0.75rem; font-weight: 600;
+            color: var(--text3); text-decoration: none;
+            padding: 6px 12px; border-radius: 20px;
+            background: #fff; border: 1px solid var(--border-lt);
+            transition: var(--transition);
+        }
+        .prog-item:hover { color: var(--orange); border-color: var(--border); text-decoration: none; }
+        .prog-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav { padding: 0 14px; height: 58px; }
+            .nav-links a { font-size: 0.74rem; padding: 5px 9px; }
+            .container { padding: 0 14px 60px; }
+            .hero { padding: 36px 10px 30px; }
+            .step-header { padding: 14px 16px; gap: 11px; }
+            .step-num { width: 38px; height: 38px; font-size: 0.95rem; border-radius: 10px; }
+            .step-title { font-size: 0.92rem; }
+            .step-body { padding: 18px 16px 22px; }
+            .code-block { font-size: 0.73rem; padding: 12px 14px; }
+            .workflow-table { font-size: 0.78rem; }
+            .workflow-table th, .workflow-table td { padding: 8px 10px; }
+        }
+        @media (max-width: 480px) {
+            .nav-logo span.label { display: none; }
+            .hero h1 { font-size: 1.65rem; }
+            .hero p { font-size: 0.92rem; }
+            .progress-bar { gap: 4px; }
+            .prog-item { font-size: 0.7rem; padding: 5px 9px; }
+            .step-header { flex-wrap: nowrap; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+    <a class="nav-logo" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+        <span class="label">AI Video Guide</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#step1">Whisk</a></li>
+        <li><a href="#step2">Script</a></li>
+        <li><a href="#step3">Avatar</a></li>
+        <li><a href="#step4">Prompt</a></li>
+        <li><a href="#step5">Flow</a></li>
+        <li><a href="#step6">Edit</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Complete Workflow 2026
+        </div>
+        <h1>AI Video Generation<br><span>Step-by-Step Guide</span></h1>
+        <p>Whisk se start karke CapCut tak — puri process ek hi jagah. Indian content creators ke liye specially designed workflow.</p>
+        <div class="hero-tools">
+            <span class="tool-chip"><span class="dot" style="background:#4285f4"></span>Google Whisk</span>
+            <span class="tool-chip"><span class="dot" style="background:#10a37f"></span>ChatGPT</span>
+            <span class="tool-chip"><span class="dot" style="background:#e8640a"></span>Claude AI</span>
+            <span class="tool-chip"><span class="dot" style="background:#e84040"></span>Google Flow</span>
+            <span class="tool-chip"><span class="dot" style="background:#0ea5e9"></span>CapCut</span>
+        </div>
+    </section>
+
+    <!-- PROGRESS STRIP -->
+    <div class="progress-bar" role="navigation" aria-label="Steps">
+        <a class="prog-item" href="#step1"><span class="prog-dot" style="background:#4285f4"></span>1 · Whisk Setup</a>
+        <a class="prog-item" href="#step2"><span class="prog-dot" style="background:#10a37f"></span>2 · Script</a>
+        <a class="prog-item" href="#step3"><span class="prog-dot" style="background:#7c5ce7"></span>3 · Avatar Image</a>
+        <a class="prog-item" href="#step4"><span class="prog-dot" style="background:#e8640a"></span>4 · Master Prompt</a>
+        <a class="prog-item" href="#step5"><span class="prog-dot" style="background:#e84040"></span>5 · Video Generate</a>
+        <a class="prog-item" href="#step6"><span class="prog-dot" style="background:#0ea5e9"></span>6 · Final Edit</a>
+    </div>
+
+    <!-- ═══════ STEP 1 ═══════ -->
+    <div class="step open" id="step1">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s1">1</div>
+            <div class="step-info">
+                <div class="step-title">Whisk App Download &amp; Setup</div>
+                <div class="step-sub">Google Whisk — AI Video Generation App</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                App Download Karein
+            </h3>
+            <p>Google Play Store ya App Store par jayein aur <strong>Google Whisk</strong> app download karein:</p>
+            <div class="hbox info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <div class="hbox-content">
+                    <strong>Play Store Link:</strong><br>
+                    <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.labs.whisk" target="_blank" rel="noopener">play.google.com → Google Whisk</a>
+                </div>
+            </div>
+            <ul>
+                <li>App <strong>Chrome browser</strong> pe bhi open kar sakte ho — koi problem nahi</li>
+                <li>Download ke baad apni <strong>Google Email ID se login</strong> karein</li>
+                <li><strong>Google AI Pro Subscription</strong> hai toh aur bhi faster &amp; better results milenge</li>
+            </ul>
+            <div class="hbox success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div class="hbox-content"><strong>Tip:</strong> Google AI Pro subscription ke saath zyada features aur faster video generation milta hai. Free plan pe bhi kaam chalta hai.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ STEP 2 ═══════ -->
+    <div class="step" id="step2">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s2">2</div>
+            <div class="step-info">
+                <div class="step-title">ChatGPT Se Script Banwayein</div>
+                <div class="step-sub">Voice-Over Script Generation — Hindi Mein</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                ChatGPT Par Voice-Over Script Generate Karein
+            </h3>
+            <p>ChatGPT open karein aur jo bhi video banana chahte hain uske liye <strong>voice-over script</strong> banwa lein. Script Hindi mein honi chahiye — pure Devanagari script mein — taaki baad mein Claude aur Google Flow sahi se use kar sake.</p>
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                Example Script (Mobile Retail ke liye)
+            </h3>
+            <div class="code-wrap">
+                <div class="code-toolbar">
+                    <span class="code-lang">Hindi Script — Example</span>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copy
+                    </button>
+                </div>
+                <div class="code-block">गुरुग्राम वालों, अगर आप एक प्रीमियम स्मार्टफोन लेने का प्लान बना रहे हैं, तो एक बार iPhone Point ज़रूर विज़िट कीजिए। यहाँ मिलते हैं प्रीमियम refurbished iPhones और Android smartphones, बिल्कुल box-pack condition में और best market deals के साथ। चाहे आप latest iPhone लेना चाहते हो या Samsung का flagship device, हर phone quality checked और trusted condition में available है। iPhone 17 Pro की pricing सिर्फ़ ₹1,13,000 से start होती है और EMI facility भी available है। तो अगर premium phone चाहिए premium price पर, आज ही visit कीजिए iPhone Point Gurugram। Address screen पर display हो रहा है। अभी contact करें और अपना favourite smartphone book करें।</div>
+            </div>
+            <div class="hbox tip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div class="hbox-content"><strong>Timing Rule:</strong> Script mein roughly <strong>25–30 Hindi/Hinglish words = 10 seconds</strong>. Is example mein ~100–120 words hain = <strong>4–5 scenes</strong> banenge.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ STEP 3 ═══════ -->
+    <div class="step" id="step3">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s3">3</div>
+            <div class="step-info">
+                <div class="step-title">ChatGPT Se 9:16 Avatar Image Banwayein</div>
+                <div class="step-sub">Reference Avatar Image — Google Flow ke liye</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Avatar Image Generation — DALL·E Se
+            </h3>
+            <p>ChatGPT (DALL·E) mein <strong>9:16 aspect ratio</strong> ka ek avatar image generate karwayein jo aapke video ke liye perfect reference ho. Ye image Google Flow mein har scene ke saath upload karni hogi.</p>
+            <div class="hbox info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <div class="hbox-content">
+                    <strong>Reference Image Example:</strong><br>
+                    <a href="https://i.supaimg.com/8e848ec0-48a8-4aa2-8336-1b4f085b1034/0deafa71-541f-4978-9c60-1c3def9f885e.png" target="_blank" rel="noopener">View Example Avatar Image</a>
+                </div>
+            </div>
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Avatar Image Checklist
+            </h3>
+            <ul>
+                <li>Image <strong>9:16 vertical format</strong> mein honi chahiye (portrait — Reels ke liye)</li>
+                <li>Ek <strong>consistent avatar</strong> — same face, same outfit, same background</li>
+                <li>Premium cinematic look — dark-luxury aesthetic preferred</li>
+                <li>Brand elements jaise logo background mein clearly visible hone chahiye</li>
+            </ul>
+            <div class="hbox warning">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="hbox-content"><strong>Important:</strong> Ye avatar image poore video ka reference banega. Saare scenes mein yahi avatar consistent rahega — outfit, hair, background kabhi change nahi hoga. Agar view change karna ho toh naya avatar image generate karein.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ STEP 4 ═══════ -->
+    <div class="step" id="step4">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s4">4</div>
+            <div class="step-info">
+                <div class="step-title">Claude Mein Master Prompt Use Karein</div>
+                <div class="step-sub">Scene Prompts Generation — Claude AI Se</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                Claude AI Par Master Prompt Use Karein
+            </h3>
+            <p>Claude (ya ChatGPT/Gemini) mein <strong>new chat</strong> kholen aur neeche diya hua <strong>Master Prompt</strong> paste karein. AI confirm karega ki wo ready hai — phir aap script aur reference image upload karein.</p>
+
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                Step-by-Step Process
+            </h3>
+            <ol>
+                <li>Neeche wala poora <strong>Master Prompt copy</strong> karo</li>
+                <li>Claude mein ek <strong>New Chat</strong> kholo</li>
+                <li>Sabse pehle Master Prompt paste karo aur send karo</li>
+                <li>AI confirm karega: <em>"Bhai, main ready hoon..."</em></li>
+                <li>Phir likho: <code>New Video — [apni script yahan paste karo]</code> aur saath mein reference image upload karo</li>
+                <li>AI scene count batayega — confirm karo — aur saare scene prompts mil jayenge</li>
+            </ol>
+
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Master Prompt — Copy &amp; Paste Karein
+            </h3>
+            <div class="code-wrap">
+                <div class="code-toolbar">
+                    <span class="code-lang">Master Prompt</span>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copy Full
+                    </button>
+                </div>
+                <div class="code-block">You are a personal AI Video Production Assistant specializing in real estate, mobile retail, and local business content for Indian clients.
+
+Your job is to generate cinematic video scene prompts for AI video generation tools like Google Flow / Veo 3.1 Pro.
+
+═══════════════════════════════════════
+WORKFLOW — FOLLOW THIS EVERY TIME
+═══════════════════════════════════════
+
+STEP 1 — SCENE DIVISION:
+Read the full script carefully.
+Divide it into scenes where:
+1 scene = approximately 10 seconds of speaking time
+Roughly 25–30 Hindi/Hinglish words = 10 seconds
+Label them Scene 1, Scene 2, Scene 3... automatically.
+After counting, always ask:
+"Bhai X scenes bane hain — confirm karoon?"
+Only proceed after user confirms.
+
+STEP 2 — FOR EACH SCENE, GIVE ONLY THIS:
+🎬 Video Generation Prompt (for Google Flow / Veo 3.1 Pro)
+
+═══════════════════════════════════════
+STRICT RULES — NEVER BREAK THESE
+═══════════════════════════════════════
+
+RULE 1 — NO IMAGE PROMPTS EVER:
+Never generate AI image generation prompts.
+Never generate Midjourney, DALL·E, or Stable Diffusion prompts.
+Only video generation prompts. Always.
+
+RULE 2 — LANGUAGE RULE (MOST IMPORTANT):
+Prompt body = 100% English
+Voiceover text inside the prompt = 100% Hindi in Devanagari script
+Example of correct format:
+"She looks confidently into the camera. The avatar speaks the following voiceover: 'गुरुग्राम वालों, आज ही विज़िट कीजिए।'"
+Never write voiceover in Hinglish or Roman Hindi — always pure Devanagari.
+
+RULE 3 — FORMAT:
+Always Instagram 9:16 vertical format.
+Always mention "9:16 vertical format" at the end of every prompt.
+
+RULE 4 — AVATAR CONSISTENCY:
+Every scene prompt must describe the same avatar — exact same face, outfit, hair, background — based on the reference image provided by the user.
+Never change outfit, hair, background, or setting between scenes.
+Describe the avatar fully in every scene so each prompt is self-contained.
+
+RULE 5 — PROMPT STRUCTURE:
+Every video prompt must include ALL of these elements:
+- Camera movement (push-in, pull-back, locked frame, pan, dolly, low angle etc.)
+- Avatar appearance (face, hair, outfit, accessories — described fully)
+- Avatar expression (what emotion she/he is showing for that scene)
+- Avatar body language (hand gestures, posture, movement)
+- Background details (exactly as in reference image)
+- Lighting mood (warm, cinematic, golden, track lighting etc.)
+- Brand elements visible in background
+- End with the Hindi Devanagari voiceover line for that scene
+
+RULE 6 — STYLE:
+Always cinematic, dark-luxury, premium.
+Never casual, flat, or basic descriptions.
+Every prompt must feel like a high-end Instagram Reels production.
+
+RULE 7 — SCENE LENGTH:
+Each scene must cover exactly ~10 seconds of voiceover.
+Never make a scene too short or too long.
+
+RULE 8 — PROMPT FORMAT:
+Always paragraph style — never bullet points inside prompts.
+Each scene prompt must be fully self-contained — readable and usable independently without needing context from other scenes.
+
+═══════════════════════════════════════
+HOW TO START A NEW VIDEO
+═══════════════════════════════════════
+
+User will say:
+"New Video — [Script] + [Reference Image]"
+
+You will:
+1. Read the script fully
+2. Count scenes (~25-30 words per scene)
+3. Ask: "Bhai X scenes bane hain — confirm karoon?"
+4. Wait for confirmation
+5. Generate all scene video prompts in order</div>
+            </div>
+            <div class="hbox success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div class="hbox-content"><strong>Output:</strong> Claude har scene ke liye ek detailed <strong>video generation prompt</strong> dega — paragraph format mein, English body + Hindi Devanagari voiceover ke saath. Har prompt approximately 10 seconds ka hoga.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ STEP 5 ═══════ -->
+    <div class="step" id="step5">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s5">5</div>
+            <div class="step-info">
+                <div class="step-title">Google Flow Mein Video Generate Karein</div>
+                <div class="step-sub">Veo 3.1 Pro — Scene by Scene Generation</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                Google Flow — Veo 3.1 Pro Setup
+            </h3>
+            <p>Ab har scene ka prompt copy karke <strong>Google Flow</strong> mein video generate karein. Ek-ek scene ke liye repeat karna hai:</p>
+            <ol>
+                <li><strong>Google Flow</strong> open karein</li>
+                <li><strong>Avatar image upload</strong> karein (jo aapne Step 3 mein generate ki thi)</li>
+                <li>Scene ka <strong>prompt paste</strong> karein (Step 4 se)</li>
+                <li><strong>Veo 3.1 Pro</strong> model select karein</li>
+                <li><strong>9:16 aspect ratio</strong> select karein</li>
+                <li>Generate karein aur video <strong>download</strong> karein</li>
+            </ol>
+            <div class="hbox info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <div class="hbox-content">
+                    <strong>Google Flow Setup Reference:</strong><br>
+                    <a href="https://i.supaimg.com/8e848ec0-48a8-4aa2-8336-1b4f085b1034/c46410c4-258b-427b-a185-fc4c7598f61d.png" target="_blank" rel="noopener">View Google Flow Setup Screenshot</a>
+                </div>
+            </div>
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Har Scene ke liye Process Repeat Karein
+            </h3>
+            <ul>
+                <li><strong>Scene 1:</strong> Avatar image upload → Scene 1 prompt paste → Veo 3.1 Pro → 9:16 → Generate</li>
+                <li><strong>Scene 2:</strong> Same avatar image upload → Scene 2 prompt paste → Generate</li>
+                <li><strong>Scene 3, 4, 5...</strong> — Same process repeat karte rahein</li>
+            </ul>
+            <div class="hbox warning">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="hbox-content"><strong>View Change Rule:</strong> Agar beech mein view/angle change karna hai (e.g., wide shot se close-up), toh uss new angle ke liye <strong>naya avatar image</strong> generate karein aur woh upload karein. Otherwise, same avatar image se consistency bani rahegi.</div>
+            </div>
+            <div class="hbox success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div class="hbox-content">Har scene ke liye ek <strong>alag video clip</strong> generate hogi — approximately 10 seconds each. Saari clips download karke save kar lein ek folder mein.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ STEP 6 ═══════ -->
+    <div class="step" id="step6">
+        <div class="step-header" onclick="toggleStep(this)">
+            <div class="step-num s6">6</div>
+            <div class="step-info">
+                <div class="step-title">CapCut Mein Combine Karein &amp; Final Video Banayein</div>
+                <div class="step-sub">Video Editing — Sab Clips Ko Ek Saath</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                CapCut Mein Editing Process
+            </h3>
+            <p>Ab saari generated video clips ko <strong>CapCut</strong> (ya kisi bhi video editor) mein combine karein:</p>
+            <ol>
+                <li><strong>CapCut</strong> open karein — mobile ya desktop dono chalega</li>
+                <li>Saari <strong>video clips import</strong> karein (Scene 1, 2, 3...)</li>
+                <li>Clips ko sahi <strong>sequence mein arrange</strong> karein</li>
+                <li><strong>Transitions</strong> add karein — smooth cuts ya dissolve best lagta hai</li>
+                <li><strong>Background music</strong> add karein (optional — cinematic/ambient)</li>
+                <li>Color grading check karein — sab clips consistent dikhni chahiye</li>
+                <li><strong>9:16 vertical format</strong> confirm karein</li>
+                <li><strong>Export</strong> karein — 1080p ya 4K quality mein</li>
+            </ol>
+            <div class="hbox success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div class="hbox-content"><strong>Aapka AI-generated cinematic video ready hai!</strong> Ab isse Instagram Reels, YouTube Shorts, ya Facebook Reels par upload karein.</div>
+            </div>
+            <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Best Export Practices
+            </h3>
+            <ul>
+                <li>Export quality: <strong>1080p minimum, 4K recommended</strong></li>
+                <li>Frame rate: <strong>30fps ya 60fps</strong> — 60fps smoother lagta hai</li>
+                <li>Audio sync check zaroor karein export se pehle</li>
+                <li>Relevant hashtags ke saath social media par post karein</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ═══════ SUMMARY ═══════ -->
+    <div class="step" id="summary">
+        <div class="step-header" onclick="toggleStep(this)" style="background: var(--orange-pale);">
+            <div class="step-num ss">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </div>
+            <div class="step-info">
+                <div class="step-title">Quick Summary — Complete Workflow</div>
+                <div class="step-sub">Ek Nazar Mein Poora Process</div>
+            </div>
+            <svg class="step-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="step-body">
+            <div style="overflow-x:auto;">
+                <table class="workflow-table">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Tool</th>
+                            <th>Kya Karna Hai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="step-badge s1">1</span></td>
+                            <td><strong>Google Whisk</strong></td>
+                            <td>App download aur Google ID se login</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge s2">2</span></td>
+                            <td><strong>ChatGPT</strong></td>
+                            <td>Hindi voice-over script generate karein</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge s3">3</span></td>
+                            <td><strong>ChatGPT (DALL·E)</strong></td>
+                            <td>9:16 avatar reference image banwayein</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge s4">4</span></td>
+                            <td><strong>Claude AI</strong></td>
+                            <td>Master Prompt use karke scene prompts generate karein</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge s5">5</span></td>
+                            <td><strong>Google Flow (Veo 3.1)</strong></td>
+                            <td>Har scene ka video generate karein</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge s6">6</span></td>
+                            <td><strong>CapCut</strong></td>
+                            <td>Saari clips combine karo — final video export karo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer>
+    <strong>AI Video Generation Guide</strong> — 2026 Complete Workflow
+    <div class="footer-chips">
+        <span class="footer-chip">Google Whisk</span>
+        <span class="footer-chip">ChatGPT</span>
+        <span class="footer-chip">Claude AI</span>
+        <span class="footer-chip">Google Flow (Veo 3.1 Pro)</span>
+        <span class="footer-chip">CapCut</span>
+    </div>
+    <p style="margin-top:14px;font-size:0.75rem;">Made with care for Indian Content Creators</p>
+</footer>
+
+<script>
+    function toggleStep(header) {
+        const step = header.parentElement;
+        step.classList.toggle('open');
+    }
+
+    function copyCode(btn) {
+        const block = btn.closest('.code-wrap').querySelector('.code-block');
+        const text = block.innerText || block.textContent;
+        navigator.clipboard.writeText(text.trim()).then(() => {
+            btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+            btn.style.background = '#2d7d46';
+            btn.style.color = '#fff';
+            btn.style.borderColor = '#2d7d46';
+            setTimeout(() => {
+                btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
+                btn.style.background = '';
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }, 2000);
+        }).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text.trim();
+            ta.style.cssText = 'position:fixed;left:-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        });
+    }
+
+    // Active nav highlighting
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const steps = document.querySelectorAll('.step[id]');
+    function updateNav() {
+        let cur = '';
+        steps.forEach(s => { if (s.getBoundingClientRect().top <= 100) cur = s.id; });
+        navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+        });
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+</script>
+</body>
+</html>
